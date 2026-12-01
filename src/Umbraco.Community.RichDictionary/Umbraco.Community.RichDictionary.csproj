@@ -44,6 +44,7 @@
 
   <ItemGroup>
     <!-- Versions in Directory.Packages.props: Umbraco at the major's range (UmbracoPackageRange), Markdig at its 0.41.0 floor. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" VersionOverride="11.0.0" />
     <PackageReference Include="Umbraco.Cms.Web.Website" />
     <PackageReference Include="Umbraco.Cms.Api.Management" />
     <PackageReference Include="Markdig" />
