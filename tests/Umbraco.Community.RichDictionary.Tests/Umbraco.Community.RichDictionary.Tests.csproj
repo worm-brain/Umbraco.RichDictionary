@@ -19,6 +19,8 @@
       vulnerable (and warnings are errors). Remove these once Umbraco ships them.
     -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" />
     <PackageReference Include="System.Security.Cryptography.Xml" />
     <PackageReference Include="MessagePack" />
   </ItemGroup>
