@@ -17,24 +17,22 @@ internal static partial class RichDictionaryApiDocument
 {
     /// <inheritdoc cref="Register" />
     internal static partial void Register(IUmbracoBuilder builder) =>
-        builder.AddBackOfficeOpenApiDocument(
-            RichDictionaryConstants.ApiName,
-            document =>
-                document
-                    .WithTitle(Title)
-                    .WithBackOfficeAuthentication()
-                    // The controllers format with the back-office JSON options
-                    // (RichDictionaryApiControllerBase), so the schemas must too: enums as strings.
-                    .WithJsonOptions(CoreConstants.JsonOptionsNames.BackOffice)
-                    .ConfigureOpenApiOptions(options =>
-                        options.AddDocumentTransformer(
-                            (doc, _, _) =>
-                            {
-                                doc.Info.Version = "1.0";
-                                return Task.CompletedTask;
-                            }
-                        )
+        builder.AddBackOfficeOpenApiDocument(RichDictionaryConstants.ApiName, document =>
+            document
+                .WithTitle(Title)
+                .WithBackOfficeAuthentication()
+                // The controllers format with the back-office JSON options
+                // (RichDictionaryApiControllerBase), so the schemas must too: enums as strings.
+                .WithJsonOptions(CoreConstants.JsonOptionsNames.BackOffice)
+                .ConfigureOpenApiOptions(options =>
+                    options.AddDocumentTransformer(
+                        (doc, _, _) =>
+                        {
+                            doc.Info.Version = "1.0";
+                            return Task.CompletedTask;
+                        }
                     )
+                )
         );
 }
 #endif

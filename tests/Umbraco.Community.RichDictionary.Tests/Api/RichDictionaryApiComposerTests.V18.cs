@@ -21,11 +21,9 @@ public class RichDictionaryApiComposerTests
         new RichDictionaryApiComposer().Compose(builder);
 
         // Assert: Microsoft.AspNetCore.OpenApi keys a document's services by the document name.
-        Assert.Contains(
-            services,
-            descriptor =>
-                descriptor.IsKeyedService
-                && Equals(descriptor.ServiceKey, RichDictionaryConstants.ApiName)
+        Assert.Contains(services, descriptor =>
+            descriptor.IsKeyedService
+            && Equals(descriptor.ServiceKey, RichDictionaryConstants.ApiName)
         );
     }
 }
