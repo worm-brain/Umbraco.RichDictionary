@@ -1,11 +1,17 @@
 import { fileURLToPath } from "node:url";
 
+/** The Umbraco majors with a sample site (ADR 0014, ADR 0016). */
+const MAJORS = [17, 18, 19] as const;
+
+/** An Umbraco major with a sample site. */
+export type Major = (typeof MAJORS)[number];
+
 /** One sample site the suite runs against. */
 export interface E2eSite {
   /** Playwright project name. */
-  name: "site17" | "site18";
+  name: `site${Major}`;
   /** Umbraco major the site is built for (`-p:UmbracoMajor`). */
-  major: 17 | 18;
+  major: Major;
   /** HTTPS port; the backoffice login refuses plain HTTP (OpenIddict ID2083). */
   port: number;
   baseURL: string;
@@ -16,17 +22,17 @@ export interface E2eSite {
 const repoRoot = fileURLToPath(new URL("../../../../../", import.meta.url));
 
 /**
- * Defaults stay clear of the sample sites' own launch ports (44440, 44450), so a site left running
- * for manual work is never reused by accident.
+ * Defaults stay clear of the sample sites' own launch ports (44440, 44450, 44460), so a site left
+ * running for manual work is never reused by accident.
  */
-const DEFAULT_PORTS = { 17: 44444, 18: 44454 } as const;
+const DEFAULT_PORTS: Readonly<Record<Major, number>> = { 17: 44444, 18: 44454, 19: 44464 };
 
-function port(major: 17 | 18): number {
+function port(major: Major): number {
   const value = process.env[`E2E_SITE${major}_PORT`];
   return value ? Number(value) : DEFAULT_PORTS[major];
 }
 
-function site(major: 17 | 18): E2eSite {
+function site(major: Major): E2eSite {
   const sitePort = port(major);
   return {
     name: `site${major}`,
@@ -38,13 +44,13 @@ function site(major: 17 | 18): E2eSite {
 }
 
 /**
- * The sites this run covers. `E2E_SITES` is a comma list of majors (`17`, `18` or `17,18`, the
+ * The sites this run covers. `E2E_SITES` is a comma list of majors (`19`, `17,18`; every major by
  * default); CI runs one major per matrix job.
  */
-export const sites: ReadonlyArray<E2eSite> = (process.env.E2E_SITES ?? "17,18")
+export const sites: ReadonlyArray<E2eSite> = (process.env.E2E_SITES ?? MAJORS.join(","))
   .split(",")
   .map((value) => Number(value.trim()))
-  .filter((major): major is 17 | 18 => major === 17 || major === 18)
+  .filter((major): major is Major => (MAJORS as ReadonlyArray<number>).includes(major))
   .map(site);
 
 /** The repository root, with a trailing separator. */
