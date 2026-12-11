@@ -5,6 +5,16 @@
     references: after the package is removed, the copied file and its reference stay until someone deletes them.
     This is a .targets file because the static web assets SDK generates this package's buildTransitive .props.
   -->
+  <!--
+    From net11.0 (the Umbraco 19 line) the static web assets SDK generates a buildTransitive .targets of the same
+    name instead, which would replace this file, so the project turns that one off (ADR 0016) and this file imports
+    the chain it would have imported, which registers the package's static web assets. The 17/18 packages have no
+    such file, and neither has the source tree, which the sample sites import this file from.
+  -->
+  <Import
+    Project="$(MSBuildThisFileDirectory)..\buildMultiTargeting\Umbraco.Community.RichDictionary.targets"
+    Condition="Exists('$(MSBuildThisFileDirectory)..\buildMultiTargeting\Umbraco.Community.RichDictionary.targets')"
+  />
   <ItemGroup>
     <UmbracoJsonSchemaFiles
       Include="$(MSBuildThisFileDirectory)..\appsettings-schema.Umbraco.Community.RichDictionary.json"
