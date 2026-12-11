@@ -36,6 +36,10 @@ What a 19 build of this repository showed:
    `Nothing`, and no longer reads `AllowEditInvariantFromNonDefault`, `SanitizeTinyMce` or
    `MacroErrors`. 19 resolves ImageSharp 4, which has the fixes the 17/18 sites suppress, and
    strips `Cache=Shared` from a SQLite connection string at every start.
+6. **Packing on net11.0:** the static web assets SDK now packs a generated
+   `buildTransitive/<PackageId>.targets` (a chain to the package's static web assets) where it
+   used to pack only `.props`. It collides with the package's own `buildTransitive` targets file,
+   which registers the appsettings schema (NU5118, an error under `-warnaserror`).
 
 ## Decision
 
@@ -61,6 +65,11 @@ What a 19 build of this repository showed:
   running major and binds core's default response interceptors, and falls back to
   `getOpenApiConfiguration()` on 17.0-17.2 (`configureApiClient`). The check is structural, so the
   client still typechecks against the 17.0.0 floor.
+- **Own buildTransitive targets on net11.0.** The 19 build sets
+  `StaticWebAssetsDisableProjectBuildTransitivePropsFileGeneration`, the SDK's documented switch for
+  packages with their own targets, and the package's targets file imports the static web assets
+  chain (`buildMultiTargeting/<PackageId>.targets`) when the package has it. The smoke test proves
+  both the schema and the client bundle on an installed 19 package.
 - **Site19** at https://localhost:44460 (e2e 44464) follows the 19 template: no generated models,
   none of the dropped settings, no `Cache=Shared` and no ImageSharp audit suppressions. Unlike the
   template, and unlike LogExplorer's Site19, it keeps `Views/testPage.cshtml`, because rendering
