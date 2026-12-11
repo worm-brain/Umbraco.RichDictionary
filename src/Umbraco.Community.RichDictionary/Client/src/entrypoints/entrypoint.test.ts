@@ -40,7 +40,16 @@ function createRegistry() {
 describe("onInit", () => {
   beforeEach(() => vi.mocked(client.setConfig).mockClear());
 
-  it("configures the client from the auth context", () => {
+  it("hands the client to the auth context's configureClient when it has one (17.3+, 18, 19)", () => {
+    const configureClient = vi.fn();
+    const authContext = { configureClient, getOpenApiConfiguration: vi.fn() };
+
+    onInit(hostWithAuthContext(authContext), createRegistry().registry);
+
+    expect(configureClient).toHaveBeenCalledWith(client);
+  });
+
+  it("configures the client from the OpenAPI configuration when there is no configureClient (17.0-17.2)", () => {
     const token = () => Promise.resolve("token");
     const authContext = {
       getOpenApiConfiguration: () => ({ token, base: "https://site", credentials: "include" }),
@@ -51,10 +60,10 @@ describe("onInit", () => {
     expect(client.setConfig).toHaveBeenCalledWith({ auth: token, baseUrl: "https://site", credentials: "include" });
   });
 
-  it("falls back to same-origin defaults when there is no auth context", () => {
+  it("leaves the client alone when there is no auth context", () => {
     onInit(hostWithAuthContext(undefined), createRegistry().registry);
 
-    expect(client.setConfig).toHaveBeenCalledWith({ auth: undefined, baseUrl: "", credentials: "same-origin" });
+    expect(client.setConfig).not.toHaveBeenCalled();
   });
 
   it("excludes the core dictionary edit view it replaces", () => {

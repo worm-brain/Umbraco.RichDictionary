@@ -9,9 +9,11 @@ export const ENGLISH = { isoCode: "en-US", label: "English (United States)" } as
 const MANAGEMENT_API = "/umbraco/management/api/v1";
 
 /**
- * The backoffice keeps its access token in an httpOnly cookie and sends this placeholder as the
- * bearer token; the Management API then reads the cookie. `page.request` shares the page's cookies,
- * so the same header authenticates the suite's own API calls.
+ * On Umbraco 17 and 18 the backoffice keeps its access token in an httpOnly cookie and sends this
+ * placeholder as the bearer token; the Management API then reads the cookie. `page.request` shares
+ * the page's cookies, so the same header authenticates the suite's own API calls. Umbraco 19
+ * authenticates by the session cookie alone and accepts the header alongside it (planning#93), so
+ * one header serves every major.
  */
 const AUTHORIZATION = { Authorization: "Bearer [redacted]" };
 

@@ -33,7 +33,7 @@ The backoffice reads the package's configuration from one endpoint of its own:
 
 It needs the same permission as the core dictionary tree, access to the **Translation** section.
 Its API document is `umbracorichdictionary`: on Umbraco 17 at
-`/umbraco/swagger/umbracorichdictionary/swagger.json`, and on Umbraco 18 at
+`/umbraco/swagger/umbracorichdictionary/swagger.json`, and on Umbraco 18 and 19 at
 `/umbraco/openapi/umbracorichdictionary.json`.
 
 ## Related

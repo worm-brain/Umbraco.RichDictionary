@@ -1,4 +1,4 @@
-#if UMBRACO_18
+#if UMBRACO_18 || UMBRACO_19
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using Umbraco.Cms.Core.DependencyInjection;
@@ -6,11 +6,11 @@ using Umbraco.Community.RichDictionary.Api;
 
 namespace Umbraco.Community.RichDictionary.Tests.Api;
 
-/// <summary>Umbraco 18: the composer registers the package's OpenAPI document.</summary>
+/// <summary>Umbraco 18 and 19: the composer registers the package's OpenAPI document.</summary>
 public class RichDictionaryApiComposerTests
 {
     [Fact]
-    public void Compose_OnUmbraco18_RegistersAnOpenApiDocumentNamedAfterTheApi()
+    public void Compose_OnUmbraco18And19_RegistersAnOpenApiDocumentNamedAfterTheApi()
     {
         // Arrange
         var services = new ServiceCollection();

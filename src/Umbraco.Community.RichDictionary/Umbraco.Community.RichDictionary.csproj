@@ -3,6 +3,14 @@
     <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
     <!-- Transitive packages resolve at the Umbraco floor (17.0.0 or 18.0.0) here; consuming sites resolve (and audit) their own newer versions. -->
     <NuGetAuditMode>direct</NuGetAuditMode>
+    <!--
+      On net11.0 (Umbraco 19) the static web assets SDK packs a generated buildTransitive/<PackageId>.targets, which
+      collides with the package's own (NU5118) and would drop it. The SDK's documented way out: turn the generated
+      file off and import its chain from the package's own file (buildTransitive/Umbraco.Community.RichDictionary.targets).
+    -->
+    <StaticWebAssetsDisableProjectBuildTransitivePropsFileGeneration
+      Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))"
+      >true</StaticWebAssetsDisableProjectBuildTransitivePropsFileGeneration>
   </PropertyGroup>
 
   <PropertyGroup>

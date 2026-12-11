@@ -115,7 +115,7 @@ src/
 tests/
   Umbraco.Community.RichDictionary.Tests/   xUnit v3 tests, one folder per feature
   package-smoke/                            the packed-package smoke test (a uv script)
-samples/                              Umbraco 17 and 18 sample sites
+samples/                              Umbraco 17, 18 and 19 sample sites
 docs/                                 the public documentation and the decision records
 ```
 
@@ -123,27 +123,32 @@ Code is organised by feature folder, not by technical layer, in C# and in the cl
 
 ## Prerequisites
 
-- .NET SDK 10 (see `global.json`)
+- .NET SDK 11 (see `global.json`), plus the .NET 10 runtime for the Umbraco 17 and 18 tests and
+  sites
 - [Bun](https://bun.sh/) for the backoffice client
 - [uv](https://docs.astral.sh/uv/) for the package smoke test
 
 ## Build and run
 
 The package builds once per Umbraco major. `dotnet build` targets Umbraco 17;
-`-p:UmbracoMajor=18` targets Umbraco 18. Major-specific code goes only in paired `*.V17.cs` and
-`*.V18.cs` files ([ADR 0014](docs/adr/0014-one-package-per-umbraco-major.md)).
+`-p:UmbracoMajor=18` targets Umbraco 18 and `-p:UmbracoMajor=19` targets Umbraco 19, on .NET 11.
+Major-specific code goes only in paired `*.V17.cs`, `*.V18.cs` and `*.V19.cs` files, each named
+after the earliest major it serves ([ADR 0014](docs/adr/0014-one-package-per-umbraco-major.md),
+[ADR 0016](docs/adr/0016-add-an-umbraco-19-line-on-net-11.md)).
 
 ```sh
 # The backoffice client (its output is gitignored)
 cd src/Umbraco.Community.RichDictionary/Client && bun install && bun run build
 
-# A sample site: https://localhost:44440/umbraco (17) or https://localhost:44450/umbraco (18)
+# A sample site: https://localhost:44440/umbraco (17), https://localhost:44450/umbraco (18) or
+# https://localhost:44460/umbraco (19)
 dotnet run --project samples/RichDictionary.Site17
 dotnet run --project samples/RichDictionary.Site18 -p:UmbracoMajor=18
+dotnet run --project samples/RichDictionary.Site19 -p:UmbracoMajor=19
 ```
 
 Each sample site runs on one major. A solution build for the other major skips it, and building or
-running it on its own for the other major fails with the switch to use. Both sample sites install
+running it on its own for the other major fails with the switch to use. The sample sites install
 themselves on first run (SQLite) and sign in with `admin@example.com` / `1234567890` (development
 only). The same `appsettings.Development.json` sets a fixed, development-only
 `Umbraco:CMS:Imaging:HMACSecretKey`, so the install does not write a generated key into
@@ -151,16 +156,17 @@ only). The same `appsettings.Development.json` sets a fixed, development-only
 
 ## Test
 
-Run every suite before you commit, for both majors when your change touches Umbraco APIs:
+Run every suite before you commit, for every major when your change touches Umbraco APIs:
 
 ```sh
 dotnet tool restore && dotnet csharpier check .
 dotnet build -warnaserror && dotnet test --solution Umbraco.Community.RichDictionary.slnx
 dotnet build -warnaserror -p:UmbracoMajor=18 && dotnet test --solution Umbraco.Community.RichDictionary.slnx -p:UmbracoMajor=18
+dotnet build -warnaserror -p:UmbracoMajor=19 && dotnet test --solution Umbraco.Community.RichDictionary.slnx -p:UmbracoMajor=19
 
 cd src/Umbraco.Community.RichDictionary/Client
 bun run format:check && bun run typecheck && bun run test && bun run test:browser && bun run build
-bun run e2e   # Playwright on both sample sites
+bun run e2e   # Playwright on every sample site (E2E_SITES=19 for one)
 ```
 
 Stop any running sample site first: a locked DLL shows up as build errors. Before a release, the
