@@ -22,12 +22,10 @@ public class RichDictionaryApiComposerTests
         new RichDictionaryApiComposer().Compose(builder);
 
         // Assert
-        Assert.Contains(
-            services,
-            descriptor =>
-                descriptor.ServiceType == typeof(IOperationIdHandler)
-                && descriptor.ImplementationType
-                    == typeof(RichDictionaryApiDocument.RichDictionaryOperationIdHandler)
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(IOperationIdHandler)
+            && descriptor.ImplementationType
+                == typeof(RichDictionaryApiDocument.RichDictionaryOperationIdHandler)
         );
     }
 }
