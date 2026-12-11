@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `17.x` | 17 | Yes |
 | `18.x` | 18 | Yes |
+| `19.x` | 19 | Yes, while Umbraco supports 19 (STS) |
 | `1.x` | 17 | No: upgrade to `17.x` |
 
 Security fixes go into the newest release of each supported line.

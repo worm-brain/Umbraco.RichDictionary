@@ -6,6 +6,19 @@ All notable user-visible changes to this project are documented here. The format
 
 ## [Unreleased]
 
+### Added
+
+- A `19.x` package line for Umbraco 19, on .NET 11. Install it with
+  `dotnet add package Umbraco.Community.RichDictionary --version "19.*"`. Umbraco 19 is a
+  short-term-support release, and the line is supported for as long as Umbraco supports 19.
+
+### Changed
+
+- On Umbraco 17.3 and later, 18 and 19, the package's API client is configured by the backoffice
+  itself, so core's error handling now applies to it: if the package configuration cannot be
+  loaded, the backoffice shows its own error notification as well as falling back to the plain
+  textarea. On 19 the client no longer triggers the backoffice's token deprecation warning.
+
 ## [17.0.0] and [18.0.0] - 2026-10-14
 
 The first release of each package line: `17.0.0` for Umbraco 17 and `18.0.0` for Umbraco 18. The

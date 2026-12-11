@@ -21,5 +21,6 @@ something an earlier ADR decided.
 | [0011](0011-support-every-umbraco-17-release.md) | Support every Umbraco 17 release from 17.0.0 | Accepted |
 | [0012](0012-smoke-test-the-packed-package.md) | Smoke-test the packed package before every release | Accepted |
 | [0013](0013-community-name-keeping-user-facing-names.md) | Use the Umbraco.Community.RichDictionary name, keeping user-facing names | Accepted |
-| [0014](0014-one-package-per-umbraco-major.md) | Build one package per Umbraco major | Accepted |
+| [0014](0014-one-package-per-umbraco-major.md) | Build one package per Umbraco major | Accepted, amended by 0016 |
 | [0015](0015-e2e-suite-with-plain-playwright.md) | Run the e2e suite with plain Playwright, one test at a time | Accepted |
+| [0016](0016-add-an-umbraco-19-line-on-net-11.md) | Add an Umbraco 19 package line on .NET 11, sharing the 18 code where 19 agrees | Accepted |

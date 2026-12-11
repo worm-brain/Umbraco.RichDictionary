@@ -70,8 +70,8 @@ picture above. Values are stored as HTML.
 
 ## Install
 
-The package comes in one line per Umbraco major: `17.x` versions for Umbraco 17 and `18.x`
-versions for Umbraco 18. Pick the line that matches your site:
+The package comes in one line per Umbraco major: `17.x` versions for Umbraco 17, `18.x` versions
+for Umbraco 18 and `19.x` versions for Umbraco 19. Pick the line that matches your site:
 
 ```sh
 # Umbraco 17
@@ -79,9 +79,12 @@ dotnet add package Umbraco.Community.RichDictionary --version "17.*"
 
 # Umbraco 18
 dotnet add package Umbraco.Community.RichDictionary --version "18.*"
+
+# Umbraco 19
+dotnet add package Umbraco.Community.RichDictionary --version "19.*"
 ```
 
-Without `--version`, `dotnet add package` picks the newest version overall, which is the `18.x`
+Without `--version`, `dotnet add package` picks the newest version overall, which is the `19.x`
 line. With central package management, NuGet does not accept a floating version: use the newest
 version of your line listed on [NuGet](https://www.nuget.org/packages/Umbraco.Community.RichDictionary).
 
@@ -122,9 +125,11 @@ and its default.
 | --- | --- | --- |
 | 17.x | `17.*` | 10 |
 | 18.x | `18.*` | 10 |
+| 19.x | `19.*` | 11 |
 
-Each line installs on every release of its major, from 17.0.0 and 18.0.0. Umbraco 16 and earlier
-are not supported.
+Each line installs on every release of its major, from 17.0.0, 18.0.0 and 19.0.0. Umbraco 19 is a
+short-term-support release; its line is supported for as long as Umbraco supports 19. Umbraco 16
+and earlier are not supported.
 
 ## Documentation
 

@@ -8,7 +8,8 @@ call, or switch the whole site to Markdown.
 
 ## Install
 
-One package line per Umbraco major: `17.x` for Umbraco 17, `18.x` for Umbraco 18.
+One package line per Umbraco major: `17.x` for Umbraco 17, `18.x` for Umbraco 18 and `19.x` for
+Umbraco 19 (.NET 11; Umbraco 19 is a short-term-support release).
 
 ```sh
 # Umbraco 17
@@ -16,9 +17,12 @@ dotnet add package Umbraco.Community.RichDictionary --version "17.*"
 
 # Umbraco 18
 dotnet add package Umbraco.Community.RichDictionary --version "18.*"
+
+# Umbraco 19
+dotnet add package Umbraco.Community.RichDictionary --version "19.*"
 ```
 
-Without `--version`, the newest overall is the `18.x` line.
+Without `--version`, the newest overall is the `19.x` line.
 
 ## Quick start
 
