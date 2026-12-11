@@ -6,12 +6,14 @@ import {
   CORE_DICTIONARY_EDIT_VIEW_ALIAS,
   DICTIONARY_DETAIL_REPOSITORY_MANIFEST,
 } from "../dictionary-editor/constants.js";
+import { configureApiClient } from "./configure-api-client.js";
 
 /**
  * Back-office entry point. Hides the core dictionary edit view that the package replaces, swaps the
  * core dictionary detail repository for ours so that saving sends only the languages the user may
  * edit, then points the generated Management API client at the current Umbraco instance and
- * authenticates it as the logged-in back-office user.
+ * authenticates it as the logged-in back-office user on any supported major
+ * (`configureApiClient`, ADR 0016).
  *
  * @param host - The host element the entry point is attached to, used to consume contexts.
  * @param extensionRegistry - The back-office extension registry.
@@ -27,13 +29,9 @@ export const onInit: UmbEntryPointOnInit = (host, extensionRegistry) => {
   extensionRegistry.register(DICTIONARY_DETAIL_REPOSITORY_MANIFEST);
 
   host.consumeContext(UMB_AUTH_CONTEXT, (authContext) => {
-    const config = authContext?.getOpenApiConfiguration();
-
-    client.setConfig({
-      auth: config?.token ?? undefined,
-      baseUrl: config?.base ?? "",
-      credentials: config?.credentials ?? "same-origin",
-    });
+    // No auth context means no signed-in backoffice to call the API as; leave the client alone.
+    if (!authContext) return;
+    configureApiClient(authContext, client);
   });
 };
 
