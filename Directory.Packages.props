@@ -22,6 +22,12 @@
     <UmbracoDevVersion>18.2.1</UmbracoDevVersion>
     <MarkdigFloor>1.1.3</MarkdigFloor>
   </PropertyGroup>
+  <!-- 19 is a short-term-support release on net11.0 (ADR 0016). -->
+  <PropertyGroup Condition="'$(UmbracoMajor)' == '19'">
+    <UmbracoPackageRange>[19.0.0, 20.0.0)</UmbracoPackageRange>
+    <UmbracoDevVersion>19.0.0</UmbracoDevVersion>
+    <MarkdigFloor>1.5.1</MarkdigFloor>
+  </PropertyGroup>
 
   <ItemGroup Label="Umbraco">
     <PackageVersion Include="Umbraco.Cms.Web.Website" Version="$(UmbracoPackageRange)" />
@@ -39,12 +45,21 @@
       A floor per major (MarkdigFloor above), not a pin, so NuGet unifies with the copy Umbraco ships
       rather than pinning a second one. Umbraco 17 references Markdig from 17.x onwards (0.45.0 in
       17.7; 17.0 used a different Markdown library), hence 0.41.0. Umbraco 18.0.0 requires 1.1.3 or
-      later, so a lower floor there is a package downgrade (NU1605).
+      later and 19.0.0 requires 1.5.1 or later, so a lower floor there is a package downgrade (NU1605).
     -->
     <PackageVersion Include="Markdig" Version="$(MarkdigFloor)" />
   </ItemGroup>
 
-  <ItemGroup Label="Security">
+  <!--
+    The pins below are for the 17 and 18 dependency graphs only (ADR 0016): 19 already resolves the 11.0.x
+    versions of most of these packages, and a direct reference to an older one is a downgrade (NU1605). Their
+    PackageReference items carry the same condition, except Microsoft.Bcl.Cryptography's: 19 pins it too, at its
+    own version (below), so it is referenced on every major. The shipped package references none of them.
+  -->
+  <ItemGroup
+    Label="Security patches (17 and 18)"
+    Condition="'$(UmbracoMajor)' == '17' or '$(UmbracoMajor)' == '18'"
+  >
     <!--
       Patched versions of packages Umbraco brings in transitively, for the test and sample projects
       only (the package itself audits direct references only). Remove these once Umbraco ships them.
@@ -65,6 +80,16 @@
     -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup Label="Security patches (19)" Condition="'$(UmbracoMajor)' == '19'">
+    <!--
+      11.0.1 fixes GHSA-jhxf-6qff-p2jg (published 2026-12-10), which Umbraco 19.0.0 still resolves at 10.0.2.
+      The one advisory restore flags on 19, so the one pin; it is newer than what 19 resolves, so no downgrade.
+      Referenced by the tests and sample sites only. Remove it and its references once UmbracoDevVersion
+      resolves 11.0.1 or later.
+    -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Testing">
