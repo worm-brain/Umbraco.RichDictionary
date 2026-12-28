@@ -6,6 +6,8 @@ All notable user-visible changes to this project are documented here. The format
 
 ## [Unreleased]
 
+## [17.1.0], [18.1.0] and [19.0.0] - 2027-01-01
+
 ### Added
 
 - A `19.x` package line for Umbraco 19, on .NET 11. Install it with
