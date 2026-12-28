@@ -31,13 +31,16 @@
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" />
   </ItemGroup>
 
+  <!--
+    Patched versions of packages Umbraco brings in transitively, which the NuGet audit flags as
+    vulnerable (and warnings are errors). Remove these once Umbraco ships them (Directory.Packages.props).
+    Microsoft.Bcl.Cryptography is pinned on every major, at a version per major; the rest on 17 and 18 only.
+  -->
   <ItemGroup>
-    <!--
-      Patched versions of packages Umbraco brings in transitively, which the NuGet audit flags as
-      vulnerable (and warnings are errors). Remove these once Umbraco ships them.
-    -->
-    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UmbracoMajor)' == '17' or '$(UmbracoMajor)' == '18'">
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="MessagePack" />
   </ItemGroup>
 

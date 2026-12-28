@@ -1,7 +1,7 @@
 # Umbraco Rich Dictionary documentation
 
 Umbraco Rich Dictionary lets you edit Umbraco dictionary values with a rich text or Markdown
-editor instead of a plain textarea, on Umbraco 17 and 18. The pages below follow
+editor instead of a plain textarea, on Umbraco 17, 18 and 19. The pages below follow
 [Diataxis](https://diataxis.fr/): pick the kind that matches what you are trying to do.
 
 | If you want to... | Read |

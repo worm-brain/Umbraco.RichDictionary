@@ -9,8 +9,8 @@ namespace Umbraco.Community.RichDictionary.Api;
 /// </summary>
 /// <remarks>
 /// Registering an API document differs between Umbraco majors (Swashbuckle in 17,
-/// Microsoft.AspNetCore.OpenApi in 18), so <see cref="RichDictionaryApiDocument.Register"/> has one
-/// implementation per major. See https://docs.umbraco.com/umbraco-cms/tutorials/creating-a-backoffice-api.
+/// Microsoft.AspNetCore.OpenApi in 18 and 19), so <see cref="RichDictionaryApiDocument.Register"/>
+/// has one implementation per major. See https://docs.umbraco.com/umbraco-cms/tutorials/creating-a-backoffice-api.
 /// </remarks>
 public sealed class RichDictionaryApiComposer : IComposer
 {
@@ -23,7 +23,8 @@ public sealed class RichDictionaryApiComposer : IComposer
 
 /// <summary>
 /// Registers the package's API document. Implemented once per Umbraco major, in
-/// <c>RichDictionaryApiDocument.V17.cs</c> and <c>RichDictionaryApiDocument.V18.cs</c>.
+/// <c>RichDictionaryApiDocument.V17.cs</c> (17) and <c>RichDictionaryApiDocument.V18.cs</c>
+/// (18 and 19).
 /// </summary>
 internal static partial class RichDictionaryApiDocument
 {

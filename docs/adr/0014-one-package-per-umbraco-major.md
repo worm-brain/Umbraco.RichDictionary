@@ -1,6 +1,7 @@
 # ADR 0014: Build one package per Umbraco major
 
-- Status: Accepted
+- Status: Accepted, amended by [ADR 0016](0016-add-an-umbraco-19-line-on-net-11.md) (a third
+  line, Umbraco 19 on .NET 11, and the paired-file naming rule)
 - Date: 2026-10-14
 
 ## Context
